@@ -119,3 +119,61 @@ Returns a specific episode with all associated guest appearances.
   "error": "Episode not found"
 }
 ```
+
+### GET /guests
+Returns a list of all guests.
+
+**Response:**
+```json
+[
+  {
+    "id": 1,
+    "name": "Michael J. Fox",
+    "occupation": "actor"
+  },
+  {
+    "id": 2,
+    "name": "Sandra Bernhard",
+    "occupation": "Comedian"
+  }
+]
+```
+
+### POST /appearances
+Creates a new appearance for a guest on an episode.
+
+**Request Body:**
+```json
+{
+  "rating": 5,
+  "episode_id": 1,
+  "guest_id": 3
+}
+```
+
+**Response (Created - 201):**
+```json
+{
+  "id": 162,
+  "rating": 5,
+  "guest_id": 3,
+  "episode_id": 2,
+  "episode": {
+    "date": "1/12/99",
+    "id": 2,
+    "number": 2
+  },
+  "guest": {
+    "id": 3,
+    "name": "Tracey Ullman",
+    "occupation": "television actress"
+  }
+}
+```
+
+**Response (Validation Error - 400):**
+```json
+{
+  "errors": ["Rating must be between 1 and 5"]
+}
+```
