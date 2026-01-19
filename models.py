@@ -37,3 +37,24 @@ class Guest(db.Model, SerializerMixin):
     
     def __repr__(self):
         return f'<Guest {self.name}>'
+
+
+class Appearance(db.Model, SerializerMixin):
+    """
+    Appearance model representing a guest's appearance on an episode.
+    
+    Attributes:
+        id: Primary key
+        rating: Guest appearance rating (1-5)
+        episode_id: Foreign key to Episode
+        guest_id: Foreign key to Guest
+    """
+    __tablename__ = 'appearances'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    rating = db.Column(db.Integer, nullable=False)
+    episode_id = db.Column(db.Integer, db.ForeignKey('episodes.id'), nullable=False)
+    guest_id = db.Column(db.Integer, db.ForeignKey('guests.id'), nullable=False)
+    
+    def __repr__(self):
+        return f'<Appearance {self.id}>'
