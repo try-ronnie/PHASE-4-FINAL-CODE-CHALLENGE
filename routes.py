@@ -58,3 +58,19 @@ def get_episode(id):
         'number': episode.number,
         'appearances': appearances_data
     })
+
+
+@api_bp.route('/guests', methods=['GET'])
+def get_guests():
+    """
+    Retrieve all guests.
+    
+    Returns:
+        JSON list of guests with id, name, and occupation
+    """
+    guests = Guest.query.all()
+    return jsonify([{
+        'id': g.id,
+        'name': g.name,
+        'occupation': g.occupation
+    } for g in guests])
