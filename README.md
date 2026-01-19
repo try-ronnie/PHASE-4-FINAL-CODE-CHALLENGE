@@ -57,3 +57,33 @@ pip install -r requirements.txt
 ```bash
 python seed.py
 ```
+
+## Running the Application
+
+Start the Flask development server:
+```bash
+python app.py
+```
+
+The API will be available at `http://localhost:5000`
+
+## API Endpoints
+
+### GET /episodes
+Returns a list of all episodes.
+
+**Response:**
+```json
+[
+  {
+    "id": 1,
+    "date": "1/11/99",
+    "number": 1
+  },
+  {
+    "id": 2,
+    "date": "1/12/99",
+    "number": 2
+  }
+]
+```
