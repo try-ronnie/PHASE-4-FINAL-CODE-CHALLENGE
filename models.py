@@ -16,6 +16,12 @@ class Episode(db.Model, SerializerMixin):
     date = db.Column(db.String(50), nullable=False)
     number = db.Column(db.Integer, nullable=False)
     
+    # Relationships
+    appearances = db.relationship('Appearance', backref='episode', cascade='all, delete-orphan')
+    
+    # Serialization rules to prevent circular references
+    serialize_rules = ('-appearances.episode',)
+    
     def __repr__(self):
         return f'<Episode {self.number}>'
 
