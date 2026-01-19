@@ -18,3 +18,22 @@ class Episode(db.Model, SerializerMixin):
     
     def __repr__(self):
         return f'<Episode {self.number}>'
+
+
+class Guest(db.Model, SerializerMixin):
+    """
+    Guest model representing a television guest or celebrity.
+    
+    Attributes:
+        id: Primary key
+        name: Guest's full name
+        occupation: Guest's profession or occupation
+    """
+    __tablename__ = 'guests'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    occupation = db.Column(db.String(100), nullable=False)
+    
+    def __repr__(self):
+        return f'<Guest {self.name}>'
