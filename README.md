@@ -24,171 +24,38 @@ This API provides endpoints to manage episodes of a late-night television show, 
 - `id` (Integer): Primary key
 - `name` (String): Guest name
 - `occupation` (String): Guest occupation
-- **Relationships**: Has many `Episode`s through `Appearance`
+# Late Show API (Phase 4 challenge)
 
-### Appearance
-- `id` (Integer): Primary key
-- `rating` (Integer): Guest appearance rating (1-5)
-- `episode_id` (Foreign Key): Reference to Episode
-- `guest_id` (Foreign Key): Reference to Guest
-- **Relationships**: Belongs to `Episode` and `Guest`
-- **Validation**: Rating must be between 1 and 5 (inclusive)
+Minimal Flask API for managing episodes, guests, and appearances required for the Phase 4 Late Show challenge.
 
-## Installation
+Quick start
 
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd lateshow-firstname-lastname
-```
+- Create and activate a Python virtual environment
+- Install dependencies: `pip install -r requirements.txt`
+- Seed the DB: `python seed.py`
+- Run the app: `python app.py` (server at http://localhost:5000)
 
-2. Create and activate virtual environment:
-```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+Required endpoints
 
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+- `GET /episodes` — list episodes (id, date, number)
+- `GET /episodes/<id>` — episode details including `appearances` (with guest data)
+- `GET /guests` — list guests (id, name, occupation)
+- `POST /appearances` — create an appearance: `{ "rating":int, "episode_id":int, "guest_id":int }`
 
-4. Initialize the database:
-```bash
-python seed.py
-```
+Notes
 
-## Running the Application
+- `Appearance.rating` must be an integer between 1 and 5 (inclusive).
+- Cascade deletes are enabled for appearances when an episode or guest is removed.
+- Use the provided Postman collection `challenge-4-lateshow.postman_collection.json` to test endpoints.
 
-Start the Flask development server:
-```bash
-python app.py
-```
+Project files
 
-The API will be available at `http://localhost:5000`
+- `app.py`, `routes.py`, `models.py`, `database.py`, `seed.py`, `requirements.txt`, `README.md`
 
-## API Endpoints
+Author
 
-### GET /episodes
-Returns a list of all episodes.
+Ronnie Gikondi
 
-**Response:**
-```json
-[
-  {
-    "id": 1,
-    "date": "1/11/99",
-    "number": 1
-  },
-  {
-    "id": 2,
-    "date": "1/12/99",
-    "number": 2
-  }
-]
-```
-
-### GET /episodes/:id
-Returns a specific episode with all associated guest appearances.
-
-**Response (Success - 200):**
-```json
-{
-  "id": 1,
-  "date": "1/11/99",
-  "number": 1,
-  "appearances": [
-    {
-      "episode_id": 1,
-      "guest": {
-        "id": 1,
-        "name": "Michael J. Fox",
-        "occupation": "actor"
-      },
-      "guest_id": 1,
-      "id": 1,
-      "rating": 4
-    }
-  ]
-}
-```
-
-**Response (Not Found - 404):**
-```json
-{
-  "error": "Episode not found"
-}
-```
-
-### GET /guests
-Returns a list of all guests.
-
-**Response:**
-```json
-[
-  {
-    "id": 1,
-    "name": "Michael J. Fox",
-    "occupation": "actor"
-  },
-  {
-    "id": 2,
-    "name": "Sandra Bernhard",
-    "occupation": "Comedian"
-  }
-]
-```
-
-### POST /appearances
-Creates a new appearance for a guest on an episode.
-
-**Request Body:**
-```json
-{
-  "rating": 5,
-  "episode_id": 1,
-  "guest_id": 3
-}
-```
-
-**Response (Created - 201):**
-```json
-{
-  "id": 162,
-  "rating": 5,
-  "guest_id": 3,
-  "episode_id": 2,
-  "episode": {
-    "date": "1/12/99",
-    "id": 2,
-    "number": 2
-  },
-  "guest": {
-    "id": 3,
-    "name": "Tracey Ullman",
-    "occupation": "television actress"
-  }
-}
-```
-
-**Response (Validation Error - 400):**
-```json
-{
-  "errors": ["Rating must be between 1 and 5"]
-}
-```
-
-## Technology Stack
-
-- **Framework**: Flask 2.3.2
-- **Database**: SQLite with SQLAlchemy ORM
-- **Migration Tool**: Flask-Migrate 4.0.4
-- **Serialization**: sqlalchemy-serializer 1.4.1
-
-## Project Structure
-
-```
-lateshow-firstname-lastname/
 ├── app.py              # Flask application factory
 ├── database.py         # Database configuration
 ├── models.py           # SQLAlchemy data models
