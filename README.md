@@ -233,3 +233,27 @@ The API implements comprehensive error handling:
 - Add filtering and search capabilities
 - Add logging and monitoring
 
+## Author
+
+Ronnie Gikondi
+
+## License
+
+This project is private and for educational purposes.
+
+
+The API implements comprehensive error handling:
+
+- **400 Bad Request**: Invalid input data or validation errors
+- **404 Not Found**: Requested resource does not exist
+- **500 Internal Server Error**: Server-side errors are caught and reported
+
+## Future Enhancements
+
+- Add DELETE endpoints for removing episodes, guests, and appearances
+- Add PATCH/PUT endpoints for updating existing records
+- Implement authentication and authorization
+- Add pagination for large datasets
+- Add filtering and search capabilities
+- Add logging and monitoring
+
