@@ -60,6 +60,9 @@ class Appearance(db.Model, SerializerMixin):
         rating: Guest appearance rating (1-5)
         episode_id: Foreign key to Episode
         guest_id: Foreign key to Guest
+    
+    Validations:
+        - rating must be between 1 and 5 (inclusive)
     """
     __tablename__ = 'appearances'
     
