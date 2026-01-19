@@ -19,3 +19,42 @@ def get_episodes():
         'date': ep.date,
         'number': ep.number
     } for ep in episodes])
+
+
+@api_bp.route('/episodes/<int:id>', methods=['GET'])
+def get_episode(id):
+    """
+    Retrieve a specific episode by ID with appearances.
+    
+    Args:
+        id: Episode ID
+        
+    Returns:
+        JSON object with episode details and appearances array
+        If not found, returns error with 404 status code
+    """
+    episode = Episode.query.get(id)
+    
+    if not episode:
+        return jsonify({'error': 'Episode not found'}), 404
+    
+    appearances_data = []
+    for appearance in episode.appearances:
+        appearances_data.append({
+            'id': appearance.id,
+            'rating': appearance.rating,
+            'episode_id': appearance.episode_id,
+            'guest_id': appearance.guest_id,
+            'guest': {
+                'id': appearance.guest.id,
+                'name': appearance.guest.name,
+                'occupation': appearance.guest.occupation
+            }
+        })
+    
+    return jsonify({
+        'id': episode.id,
+        'date': episode.date,
+        'number': episode.number,
+        'appearances': appearances_data
+    })
