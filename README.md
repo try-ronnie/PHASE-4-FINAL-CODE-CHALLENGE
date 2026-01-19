@@ -56,6 +56,7 @@ Author
 
 Ronnie Gikondi
 
+
 ├── app.py              # Flask application factory
 ├── database.py         # Database configuration
 ├── models.py           # SQLAlchemy data models
