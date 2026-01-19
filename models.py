@@ -68,5 +68,8 @@ class Appearance(db.Model, SerializerMixin):
     episode_id = db.Column(db.Integer, db.ForeignKey('episodes.id'), nullable=False)
     guest_id = db.Column(db.Integer, db.ForeignKey('guests.id'), nullable=False)
     
+    # Serialization rules to prevent circular references
+    serialize_rules = ('-episode.appearances', '-guest.appearances')
+    
     def __repr__(self):
         return f'<Appearance {self.id}>'
