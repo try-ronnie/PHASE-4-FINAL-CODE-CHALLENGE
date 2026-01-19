@@ -12,4 +12,24 @@ This API provides endpoints to manage episodes of a late-night television show, 
 - **Guest Management**: View all guest information
 - **Appearance Management**: Create and track guest appearances on episodes with ratings
 - **Data Validation**: Ensures appearance ratings are within valid range (1-5)
-- **Cascade Deletes**: Deleting an episode or guest automatically removes associated appearances
+## Database Models
+
+### Episode
+- `id` (Integer): Primary key
+- `date` (String): Episode air date
+- `number` (Integer): Episode number
+- **Relationships**: Has many `Guest`s through `Appearance`
+
+### Guest
+- `id` (Integer): Primary key
+- `name` (String): Guest name
+- `occupation` (String): Guest occupation
+- **Relationships**: Has many `Episode`s through `Appearance`
+
+### Appearance
+- `id` (Integer): Primary key
+- `rating` (Integer): Guest appearance rating (1-5)
+- `episode_id` (Foreign Key): Reference to Episode
+- `guest_id` (Foreign Key): Reference to Guest
+- **Relationships**: Belongs to `Episode` and `Guest`
+- **Validation**: Rating must be between 1 and 5 (inclusive)
