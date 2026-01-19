@@ -41,6 +41,12 @@ class Guest(db.Model, SerializerMixin):
     name = db.Column(db.String(100), nullable=False)
     occupation = db.Column(db.String(100), nullable=False)
     
+    # Relationships
+    appearances = db.relationship('Appearance', backref='guest', cascade='all, delete-orphan')
+    
+    # Serialization rules to prevent circular references
+    serialize_rules = ('-appearances.guest',)
+    
     def __repr__(self):
         return f'<Guest {self.name}>'
 
