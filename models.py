@@ -1,0 +1,20 @@
+from database import db
+from sqlalchemy_serializer import SerializerMixin
+
+class Episode(db.Model, SerializerMixin):
+    """
+    Episode model representing a late-night TV show episode.
+    
+    Attributes:
+        id: Primary key
+        date: Episode air date
+        number: Episode number in sequence
+    """
+    __tablename__ = 'episodes'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    date = db.Column(db.String(50), nullable=False)
+    number = db.Column(db.Integer, nullable=False)
+    
+    def __repr__(self):
+        return f'<Episode {self.number}>'
