@@ -197,3 +197,39 @@ lateshow-firstname-lastname/
 ├── requirements.txt    # Python dependencies
 └── README.md          # This file
 ```
+
+## Testing
+
+Import the provided Postman collection into Postman to test all endpoints:
+
+1. Open Postman
+2. Select "Upload Files"
+3. Navigate to the repository folder
+4. Select `challenge-4-lateshow.postman_collection.json`
+5. Run the collection tests
+
+## Development Notes
+
+- The database is automatically created when the application starts
+- Cascade deletes are enabled for Episode and Guest models to maintain referential integrity
+- Serialization rules limit recursion depth to prevent circular references
+- All timestamps and dates are stored as strings
+- The seed script should be run before first use to populate sample data
+
+## Error Handling
+
+The API implements comprehensive error handling:
+
+- **400 Bad Request**: Invalid input data or validation errors
+- **404 Not Found**: Requested resource does not exist
+- **500 Internal Server Error**: Server-side errors are caught and reported
+
+## Future Enhancements
+
+- Add DELETE endpoints for removing episodes, guests, and appearances
+- Add PATCH/PUT endpoints for updating existing records
+- Implement authentication and authorization
+- Add pagination for large datasets
+- Add filtering and search capabilities
+- Add logging and monitoring
+
