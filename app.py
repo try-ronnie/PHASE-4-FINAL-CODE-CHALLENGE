@@ -16,6 +16,17 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
     
+    # Import models to register with SQLAlchemy
+    from models import Episode, Guest, Appearance
+    
+    # Import and register blueprint
+    from routes import api_bp
+    app.register_blueprint(api_bp)
+    
+    # Create database tables
+    with app.app_context():
+        db.create_all()
+    
     return app
 
 if __name__ == '__main__':
