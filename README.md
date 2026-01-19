@@ -33,3 +33,27 @@ This API provides endpoints to manage episodes of a late-night television show, 
 - `guest_id` (Foreign Key): Reference to Guest
 - **Relationships**: Belongs to `Episode` and `Guest`
 - **Validation**: Rating must be between 1 and 5 (inclusive)
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd lateshow-firstname-lastname
+```
+
+2. Create and activate virtual environment:
+```bash
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+4. Initialize the database:
+```bash
+python seed.py
+```
