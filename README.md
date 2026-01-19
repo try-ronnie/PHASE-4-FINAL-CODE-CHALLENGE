@@ -87,3 +87,35 @@ Returns a list of all episodes.
   }
 ]
 ```
+
+### GET /episodes/:id
+Returns a specific episode with all associated guest appearances.
+
+**Response (Success - 200):**
+```json
+{
+  "id": 1,
+  "date": "1/11/99",
+  "number": 1,
+  "appearances": [
+    {
+      "episode_id": 1,
+      "guest": {
+        "id": 1,
+        "name": "Michael J. Fox",
+        "occupation": "actor"
+      },
+      "guest_id": 1,
+      "id": 1,
+      "rating": 4
+    }
+  ]
+}
+```
+
+**Response (Not Found - 404):**
+```json
+{
+  "error": "Episode not found"
+}
+```
