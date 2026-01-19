@@ -177,3 +177,23 @@ Creates a new appearance for a guest on an episode.
   "errors": ["Rating must be between 1 and 5"]
 }
 ```
+
+## Technology Stack
+
+- **Framework**: Flask 2.3.2
+- **Database**: SQLite with SQLAlchemy ORM
+- **Migration Tool**: Flask-Migrate 4.0.4
+- **Serialization**: sqlalchemy-serializer 1.4.1
+
+## Project Structure
+
+```
+lateshow-firstname-lastname/
+├── app.py              # Flask application factory
+├── database.py         # Database configuration
+├── models.py           # SQLAlchemy data models
+├── routes.py           # API route definitions
+├── seed.py             # Database seeding script
+├── requirements.txt    # Python dependencies
+└── README.md          # This file
+```
